@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2e1b12"/>
+      <stop offset="0.55" stop-color="#5b3a27"/>
+      <stop offset="1" stop-color="#4a2c1c"/>
+    </linearGradient>
+    <linearGradient id="night" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#111a30"/>
+      <stop offset="1" stop-color="#36446a"/>
+    </linearGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8a5532"/>
+      <stop offset="0.08" stop-color="#6e3f22"/>
+      <stop offset="1" stop-color="#3e2112"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop offset="0" stop-color="#ffd58a" stop-opacity="0.75"/>
+      <stop offset="0.4" stop-color="#ffb860" stop-opacity="0.25"/>
+      <stop offset="1" stop-color="#ffb860" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bokeh">
+      <stop offset="0" stop-color="#ffe2a8" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#ffe2a8" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="brick" width="80" height="40" patternUnits="userSpaceOnUse">
+      <rect width="80" height="40" fill="none"/>
+      <path d="M0 0H80M0 20H80M40 0V20M0 20V40M80 20V40" stroke="#000" stroke-opacity="0.12" stroke-width="2"/>
+    </pattern>
+  </defs>
+
+  <!-- wall -->
+  <rect width="1600" height="1000" fill="url(#wall)"/>
+  <rect width="1600" height="640" fill="url(#brick)"/>
+
+  <!-- window with rainy night -->
+  <g transform="translate(110 130)">
+    <rect x="-16" y="-16" width="392" height="432" rx="10" fill="#2a160c"/>
+    <rect width="360" height="400" fill="url(#night)"/>
+    <circle cx="70" cy="300" r="26" fill="url(#bokeh)"/>
+    <circle cx="160" cy="340" r="18" fill="url(#bokeh)"/>
+    <circle cx="290" cy="280" r="30" fill="url(#bokeh)" opacity="0.7"/>
+    <circle cx="240" cy="360" r="14" fill="url(#bokeh)"/>
+    <circle cx="110" cy="250" r="10" fill="url(#bokeh)" opacity="0.6"/>
+    <g stroke="#9fb4dd" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round">
+      <path d="M30 20l-8 30M90 70l-8 30M150 10l-8 30M210 90l-8 30M270 30l-8 30M330 110l-8 30M60 160l-8 30M120 200l-8 30M240 180l-8 30M310 220l-8 30M40 320l-8 30M190 280l-8 30"/>
+      <animateTransform attributeName="transform" type="translate" values="0 -40; -10 40" dur="1.2s" repeatCount="indefinite"/>
+    </g>
+    <rect x="172" width="16" height="400" fill="#2a160c"/>
+    <rect y="192" width="360" height="16" fill="#2a160c"/>
+    <rect x="-24" y="400" width="408" height="22" rx="4" fill="#7a4a2a"/>
+    <!-- plant on sill -->
+    <g transform="translate(40 330)">
+      <path d="M30 70 C10 40 0 20 10 0 C30 20 34 40 32 70Z" fill="#5f8a4a"/>
+      <path d="M36 70 C50 30 70 20 80 10 C78 40 60 60 40 72Z" fill="#6f9c56"/>
+      <path d="M32 70 C30 40 40 20 44 -10 C52 20 46 50 38 72Z" fill="#4d7a3c"/>
+      <path d="M12 70 H62 L56 92 H18Z" fill="#c4704a"/>
+    </g>
+  </g>
+
+  <!-- chalkboard menu -->
+  <g transform="translate(600 150)">
+    <rect x="-14" y="-14" width="328" height="388" rx="8" fill="#6e4226"/>
+    <rect width="300" height="360" fill="#1f2b25"/>
+    <g fill="#f3efe6" font-family="'Jua', 'Gowun Dodum', sans-serif" opacity="0.92">
+      <text x="150" y="58" font-size="40" text-anchor="middle">MENU</text>
+      <text x="30" y="118" font-size="22">카페 라떼</text><text x="270" y="118" font-size="20" text-anchor="end">4.5</text>
+      <text x="30" y="158" font-size="22">바닐라 라떼</text><text x="270" y="158" font-size="20" text-anchor="end">5.0</text>
+      <text x="30" y="198" font-size="22">카푸치노</text><text x="270" y="198" font-size="20" text-anchor="end">4.8</text>
+      <text x="30" y="238" font-size="22">말차 라떼</text><text x="270" y="238" font-size="20" text-anchor="end">5.2</text>
+      <text x="30" y="278" font-size="22">유자차</text><text x="270" y="278" font-size="20" text-anchor="end">4.5</text>
+    </g>
+    <path d="M40 310 q20 -14 40 0 t40 0 t40 0 t40 0 t40 0" stroke="#f3efe6" stroke-opacity="0.6" stroke-width="3" fill="none"/>
+    <text x="150" y="345" font-size="18" fill="#f2c98a" text-anchor="middle" font-family="'Gowun Dodum', sans-serif">오늘도 따뜻하게 ☕</text>
+  </g>
+
+  <!-- shelves -->
+  <g transform="translate(1000 0)">
+    <rect x="0" y="300" width="480" height="16" fill="#7a4a2a"/>
+    <rect x="0" y="480" width="480" height="16" fill="#7a4a2a"/>
+    <!-- top shelf: jars -->
+    <g transform="translate(30 210)">
+      <rect width="60" height="90" rx="12" fill="#e9dcc4" fill-opacity="0.35" stroke="#e9dcc4" stroke-opacity="0.5"/>
+      <rect y="40" width="60" height="50" rx="10" fill="#5a3216"/>
+      <rect x="6" y="-12" width="48" height="14" rx="3" fill="#a36a3c"/>
+    </g>
+    <g transform="translate(110 230)">
+      <rect width="56" height="70" rx="12" fill="#e9dcc4" fill-opacity="0.35" stroke="#e9dcc4" stroke-opacity="0.5"/>
+      <rect y="30" width="56" height="40" rx="10" fill="#7ba05b"/>
+      <rect x="6" y="-12" width="44" height="14" rx="3" fill="#a36a3c"/>
+    </g>
+    <g transform="translate(190 220)">
+      <rect width="56" height="80" rx="12" fill="#e9dcc4" fill-opacity="0.35" stroke="#e9dcc4" stroke-opacity="0.5"/>
+      <rect y="30" width="56" height="50" rx="10" fill="#f0a72a"/>
+      <rect x="6" y="-12" width="44" height="14" rx="3" fill="#a36a3c"/>
+    </g>
+    <!-- hanging plant -->
+    <g transform="translate(330 220)">
+      <path d="M10 80 H90 L80 40 H20Z" fill="#d9c6a5"/>
+      <path d="M20 40 C0 60 -10 100 0 150 M40 40 C30 80 40 120 30 170 M80 40 C100 70 110 110 100 150" stroke="#5f8a4a" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <g fill="#6f9c56"><circle cx="2" cy="100" r="9"/><circle cx="-2" cy="135" r="8"/><circle cx="38" cy="120" r="9"/><circle cx="32" cy="160" r="8"/><circle cx="104" cy="110" r="9"/><circle cx="100" cy="140" r="8"/><circle cx="50" cy="40" r="22"/><circle cx="25" cy="36" r="16"/><circle cx="76" cy="36" r="16"/></g>
+    </g>
+    <!-- bottom shelf: cups & books -->
+    <g transform="translate(30 420)" fill="#f3e9dc">
+      <path d="M0 0 H50 V44 Q50 60 34 60 H16 Q0 60 0 44Z"/>
+      <path d="M50 12 q18 0 18 16 t-18 16" stroke="#f3e9dc" stroke-width="7" fill="none"/>
+      <path d="M90 0 H140 V44 Q140 60 124 60 H106 Q90 60 90 44Z" fill="#c9785a"/>
+      <path d="M140 12 q18 0 18 16 t-18 16" stroke="#c9785a" stroke-width="7" fill="none"/>
+    </g>
+    <g transform="translate(240 390)">
+      <rect width="26" height="90" fill="#8c3b2e"/>
+      <rect x="28" y="10" width="22" height="80" fill="#2f5a63"/>
+      <rect x="52" y="4" width="30" height="86" fill="#c79a4b"/>
+      <rect x="86" y="18" width="22" height="72" fill="#5a6e3a" transform="rotate(12 97 90)"/>
+    </g>
+    <g transform="translate(400 430)">
+      <path d="M0 50 H50 L44 0 H6Z" fill="#b5653f"/>
+      <path d="M25 0 C10 -30 0 -40 -10 -50 M25 0 C30 -40 40 -50 55 -60 M25 0 C20 -30 25 -60 20 -80" stroke="#5f8a4a" stroke-width="7" fill="none" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- string lights -->
+  <path d="M0 60 Q400 150 800 60 T1600 60" stroke="#2a160c" stroke-width="3" fill="none"/>
+  <g>
+    <circle cx="100" cy="80" r="26" fill="url(#bokeh)"/><circle cx="100" cy="80" r="6" fill="#ffe2a8"/>
+    <circle cx="300" cy="102" r="26" fill="url(#bokeh)"/><circle cx="300" cy="102" r="6" fill="#ffe2a8"/>
+    <circle cx="500" cy="98" r="26" fill="url(#bokeh)"/><circle cx="500" cy="98" r="6" fill="#ffe2a8"/>
+    <circle cx="700" cy="72" r="26" fill="url(#bokeh)"/><circle cx="700" cy="72" r="6" fill="#ffe2a8"/>
+    <circle cx="900" cy="48" r="26" fill="url(#bokeh)"/><circle cx="900" cy="48" r="6" fill="#ffe2a8"/>
+    <circle cx="1100" cy="22" r="26" fill="url(#bokeh)"/><circle cx="1100" cy="22" r="6" fill="#ffe2a8"/>
+    <circle cx="1300" cy="22" r="26" fill="url(#bokeh)"/><circle cx="1300" cy="22" r="6" fill="#ffe2a8"/>
+    <circle cx="1500" cy="48" r="26" fill="url(#bokeh)"/><circle cx="1500" cy="48" r="6" fill="#ffe2a8"/>
+    <animate attributeName="opacity" values="1;0.75;1;0.9;1" dur="4s" repeatCount="indefinite"/>
+  </g>
+
+  <!-- pendant lamps -->
+  <g>
+    <line x1="560" y1="0" x2="560" y2="140" stroke="#1d0f08" stroke-width="3"/>
+    <circle cx="560" cy="200" r="240" fill="url(#glow)"><animate attributeName="opacity" values="0.9;1;0.85;1" dur="5s" repeatCount="indefinite"/></circle>
+    <path d="M525 140 H595 L620 190 H500Z" fill="#2b1a10"/>
+    <ellipse cx="560" cy="192" rx="40" ry="8" fill="#ffe3a8"/>
+  </g>
+  <g>
+    <line x1="1060" y1="0" x2="1060" y2="110" stroke="#1d0f08" stroke-width="3"/>
+    <circle cx="1060" cy="170" r="260" fill="url(#glow)"><animate attributeName="opacity" values="1;0.85;1;0.92;1" dur="6s" repeatCount="indefinite"/></circle>
+    <path d="M1025 110 H1095 L1120 160 H1000Z" fill="#2b1a10"/>
+    <ellipse cx="1060" cy="162" rx="40" ry="8" fill="#ffe3a8"/>
+  </g>
+
+  <!-- wainscot -->
+  <rect y="640" width="1600" height="360" fill="#3a2014"/>
+  <g stroke="#000" stroke-opacity="0.25" stroke-width="3">
+    <path d="M0 640H1600M100 640V1000M300 640V1000M500 640V1000M700 640V1000M900 640V1000M1100 640V1000M1300 640V1000M1500 640V1000"/>
+  </g>
+
+  <!-- counter -->
+  <rect y="790" width="1600" height="210" fill="url(#wood)"/>
+  <rect y="784" width="1600" height="12" fill="#a8703f"/>
+  <!-- cup on counter with steam -->
+  <g transform="translate(1180 700)">
+    <ellipse cx="60" cy="92" rx="80" ry="12" fill="#000" opacity="0.25"/>
+    <path d="M0 10 H120 V60 Q120 90 90 90 H30 Q0 90 0 60Z" fill="#f3e9dc"/>
+    <path d="M120 25 q30 0 30 22 t-30 22" stroke="#f3e9dc" stroke-width="10" fill="none"/>
+    <ellipse cx="60" cy="10" rx="60" ry="10" fill="#c79a6b"/>
+    <g stroke="#fff" stroke-opacity="0.5" stroke-width="5" fill="none" stroke-linecap="round">
+      <path d="M40 -10 q-12 -20 0 -40 t0 -40"><animate attributeName="opacity" values="0;1;0" dur="3s" repeatCount="indefinite"/></path>
+      <path d="M70 -14 q-12 -20 0 -40 t0 -40"><animate attributeName="opacity" values="0;1;0" dur="3s" begin="1s" repeatCount="indefinite"/></path>
+    </g>
+  </g>
+</svg>
