@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>차만들기 · 나만의 한 잔</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☕</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="cafe-bg" aria-hidden="true"></div>
+  <div class="cafe-shade" aria-hidden="true"></div>
+
+  <header class="topbar hidden" id="topbar">
+    <div class="brand">☕ 차만들기</div>
+    <div class="user">
+      <span id="userName"></span>님의 바
+      <button class="link" id="logoutBtn">로그아웃</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. 로그인 -->
+    <section class="screen active" id="screen-login">
+      <div class="login-card glass">
+        <div class="login-emoji">☕🍵</div>
+        <h1>차만들기</h1>
+        <p class="sub">따뜻한 카페 바 뒤에서, 내 손으로 한 잔을 만들어 보세요.</p>
+        <form id="loginForm" autocomplete="off">
+          <label>
+            바리스타 이름
+            <input id="nameInput" maxlength="12" placeholder="예: 김바리" required />
+          </label>
+          <label>
+            비밀번호 <small>(아무거나 4자리 이상)</small>
+            <input id="pwInput" type="password" minlength="4" placeholder="••••" required />
+          </label>
+          <p class="error" id="loginError"></p>
+          <button class="btn primary big" type="submit">카페 입장하기</button>
+        </form>
+        <p class="note">로그인 정보는 이 브라우저에만 저장돼요.</p>
+      </div>
+    </section>
+
+    <!-- 2. 잔 선택 -->
+    <section class="screen" id="screen-cup">
+      <div class="panel glass">
+        <p class="step-label">STEP 1</p>
+        <h2>오늘은 어떤 잔에 담을까요?</h2>
+        <div class="grid cups" id="cupGrid"></div>
+      </div>
+    </section>
+
+    <!-- 3. 음료 선택 -->
+    <section class="screen" id="screen-drink">
+      <div class="panel glass">
+        <p class="step-label">STEP 2</p>
+        <h2>어떤 음료를 만들어 볼까요?</h2>
+        <div class="tabs" id="drinkTabs">
+          <button class="tab active" data-cat="all">전체</button>
+          <button class="tab" data-cat="coffee">커피</button>
+          <button class="tab" data-cat="tea">차 · 티 라떼</button>
+        </div>
+        <div class="grid drinks" id="drinkGrid"></div>
+        <div class="choose-bar">
+          <div class="chosen" id="chosenInfo">음료를 골라 주세요</div>
+          <div class="temp" id="tempToggle">
+            <button data-temp="hot" class="active">🔥 HOT</button>
+            <button data-temp="ice">🧊 ICED</button>
+          </div>
+          <button class="btn ghost" id="backToCup">← 잔 다시 고르기</button>
+          <button class="btn primary" id="startMake" disabled>만들기 시작</button>
+        </div>
+        <div class="history" id="history"></div>
+      </div>
+    </section>
+
+    <!-- 4. 만들기 (1인칭) -->
+    <section class="screen" id="screen-make">
+      <div class="bar-view">
+        <div class="counter-wall" aria-hidden="true">
+          <div class="shelf-item jar"></div>
+          <div class="shelf-item jar j2"></div>
+          <div class="shelf-item jar j3"></div>
+        </div>
+        <div class="counter-top" aria-hidden="true"></div>
+        <svg id="scene" viewBox="0 0 400 430" aria-label="작업대 위의 잔"></svg>
+      </div>
+      <aside class="step-card glass">
+        <div class="make-title" id="makeTitle"></div>
+        <div class="dots" id="stepDots"></div>
+        <p class="step-label" id="stepNo"></p>
+        <h3 id="stepTitle"></h3>
+        <p class="step-desc" id="stepDesc"></p>
+        <p class="step-ing" id="stepIng"></p>
+        <button class="btn primary big" id="actionBtn"></button>
+        <label class="auto"><input type="checkbox" id="autoPlay" /> 자동으로 계속 만들기</label>
+      </aside>
+    </section>
+
+    <!-- 5. 완성 & 레시피 -->
+    <section class="screen" id="screen-result">
+      <div class="result-wrap">
+        <div class="result-cup glass">
+          <div class="confetti" id="confetti"></div>
+          <p class="done-badge">완성!</p>
+          <svg id="resultCup" viewBox="-20 -60 280 330"></svg>
+          <h2 id="resultName"></h2>
+          <p class="sub" id="resultMeta"></p>
+        </div>
+        <article class="recipe-card" id="recipeCard">
+          <header>
+            <p class="step-label">RECIPE CARD</p>
+            <h2 id="recipeTitle"></h2>
+            <p class="recipe-by" id="recipeBy"></p>
+          </header>
+          <h4>재료</h4>
+          <ul class="ingredients" id="recipeIngredients"></ul>
+          <h4>만드는 법</h4>
+          <ol class="method" id="recipeMethod"></ol>
+          <div class="tip" id="recipeTip"></div>
+          <div class="recipe-actions">
+            <button class="btn ghost" id="copyRecipe">📋 레시피 복사</button>
+            <button class="btn ghost" id="sameAgain">🔁 한 번 더</button>
+            <button class="btn primary" id="newDrink">☕ 다른 음료 만들기</button>
+          </div>
+          <p class="copied" id="copied"></p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/scene.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
